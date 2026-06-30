@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block heading %}
+Smart Crime Prediction & Hotspot Detection Dashboard
+{% endblock %}
+
+{% block content %}
+
+<!-- ===================== DASHBOARD CARDS ===================== -->
+
+<div class="cards">
+
+    <div class="card">
+        <i class="fas fa-database"></i>
+        <h3>Total Records</h3>
+        <h2 class="counter">{{ stats.records }}</h2>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-map-marked-alt"></i>
+        <h3>States Covered</h3>
+        <h2 class="counter">{{ stats.states }}</h2>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-user-secret"></i>
+        <h3>Crime Categories</h3>
+        <h2 class="counter">{{ stats.groups }}</h2>
+    </div>
+
+    <div class="card">
+        <i class="fas fa-gavel"></i>
+        <h3>Total Cases Reported</h3>
+        <h2 class="counter">{{ "{:,}".format(stats.cases) }}</h2>
+    </div>
+
+</div>
+
+<!-- ===================== CHARTS ===================== -->
+
+<div class="chart-section">
+
+    <!-- Crime Trend -->
+    <div class="chart-box">
+
+        <div class="chart-header">
+            <h2>Crime Trend Over Years</h2>
+        </div>
+
+        <canvas id="crimeChart"></canvas>
+
+    </div>
+
+    <!-- Crime Categories -->
+    <div class="chart-box">
+
+        <div class="chart-header">
+            <h2>Crime Categories</h2>
+        </div>
+
+        <canvas id="pieChart"></canvas>
+
+    </div>
+
+</div>
+
+<!-- ===================== SECOND ROW ===================== -->
+
+<div class="chart-section">
+
+    <div class="chart-box">
+
+        <div class="chart-header">
+            <h2>Top 10 States</h2>
+        </div>
+
+        <canvas id="stateChart"></canvas>
+
+    </div>
+
+    <div class="chart-box">
+
+        <div class="chart-header">
+            <h2>System Overview</h2>
+        </div>
+
+        <div class="overview">
+
+            <div class="overview-item">
+                <h4>Prediction Model</h4>
+                <span>Random Forest</span>
+            </div>
+
+            <div class="overview-item">
+                <h4>Dataset</h4>
+                <span>Crime in India</span>
+            </div>
+
+            <div class="overview-item">
+                <h4>Hotspot Detection</h4>
+                <span>DBSCAN</span>
+            </div>
+
+            <div class="overview-item">
+                <h4>Framework</h4>
+                <span>Flask</span>
+            </div>
+
+            <div class="overview-item">
+                <h4>Visualization</h4>
+                <span>Chart.js</span>
+            </div>
+
+            <div class="overview-item">
+                <h4>Status</h4>
+                <span style="color:#10b981;">Running</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ===================== RECENT TABLE ===================== -->
+
+<div class="table-box">
+
+    <div class="chart-header">
+        <h2>Recent Crime Records</h2>
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>State</th>
+                <th>Crime Group</th>
+                <th>Year</th>
+                <th>Cases Reported</th>
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% if recent_data %}
+
+            {% for row in recent_data %}
+
+            <tr>
+
+                <td>{{ row.Area_Name }}</td>
+
+                <td>{{ row.Group_Name }}</td>
+
+                <td>{{ row.Year }}</td>
+
+                <td>{{ row.Cases_Reported }}</td>
+
+                <td>
+
+                    {% if row.Cases_Reported > 1000 %}
+
+                        <span style="color:#ef4444;font-weight:600;">
+                            High
+                        </span>
+
+                    {% elif row.Cases_Reported > 500 %}
+
+                        <span style="color:#f59e0b;font-weight:600;">
+                            Medium
+                        </span>
+
+                    {% else %}
+
+                        <span style="color:#10b981;font-weight:600;">
+                            Low
+                        </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        {% endif %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<!-- ===================== HIDDEN DATA FOR CHARTS ===================== -->
+
+<script id="trend-labels" type="application/json">
+{{ trend_labels|tojson }}
+</script>
+
+<script id="trend-values" type="application/json">
+{{ trend_values|tojson }}
+</script>
+
+<script id="group-labels" type="application/json">
+{{ group_labels|tojson }}
+</script>
+
+<script id="group-values" type="application/json">
+{{ group_values|tojson }}
+</script>
+
+<script id="state-labels" type="application/json">
+{{ top_labels|tojson }}
+</script>
+
+<script id="state-values" type="application/json">
+{{ top_values|tojson }}
+</script>
+
+{% endblock %}

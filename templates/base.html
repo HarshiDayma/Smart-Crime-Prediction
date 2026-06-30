@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Smart Crime Prediction{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://kit.fontawesome.com/6b5b6c0f6d.js" crossorigin="anonymous"></script>
+
+</head>
+<body>
+
+<div class="sidebar">
+
+    <div class="logo">
+
+        <i class="fas fa-shield-alt"></i>
+
+        <h2>Smart Crime</h2>
+
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="/dashboard">
+                <i class="fas fa-home"></i>
+                Dashboard
+            </a>
+        </li>
+
+        <li>
+            <a href="/prediction">
+                <i class="fas fa-robot"></i>
+                Prediction
+            </a>
+        </li>
+
+        <li>
+            <a href="/analytics">
+                <i class="fas fa-chart-line"></i>
+                Analytics
+            </a>
+        </li>
+
+        <li>
+            <a href="/hotspot">
+                <i class="fas fa-map-marker-alt"></i>
+                Hotspot
+            </a>
+        </li>
+
+        <li>
+            <a href="/">
+                <i class="fas fa-info-circle"></i>
+                Home
+            </a>
+        </li>
+
+    </ul>
+
+</div>
+
+<div class="main">
+
+<div class="navbar">
+
+    <div class="navbar-left">
+
+        <h1>{% block heading %}Dashboard{% endblock %}</h1>
+
+    </div>
+
+    <div class="navbar-right">
+
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" placeholder="Search...">
+        </div>
+
+        <div class="datetime">
+            <i class="fas fa-calendar-alt"></i>
+            <span id="dateTime"></span>
+        </div>
+
+        <div class="notification">
+            <i class="fas fa-bell"></i>
+            <span class="badge">3</span>
+        </div>
+
+        <div class="profile">
+            <i class="fas fa-user-circle"></i>
+            <span>Admin</span>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="content">
+
+{% block content %}
+
+{% endblock %}
+
+</div>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{% if request.endpoint=="dashboard" %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endif %}
+
+{% if request.endpoint=="prediction" %}
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+{% endif %}
+</body>
+
+</html>

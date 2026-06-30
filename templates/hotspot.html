@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Crime Hotspot Detection</title>
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/hotspot.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+
+    <div class="top-header">
+
+        <div>
+
+            <h1>Crime Hotspot Detection</h1>
+
+            <p>
+                AI Powered Crime Analytics Dashboard
+            </p>
+
+        </div>
+
+        <div class="live-status">
+
+            <span class="live-dot"></span>
+
+            Live Monitoring
+
+        </div>
+
+    </div>
+
+
+    <!-- Cards -->
+
+    <div class="cards">
+
+        <div class="card total">
+
+            <div>
+
+                <h4>Total Hotspots</h4>
+
+                <h2>{{ stats.total_hotspots }}</h2>
+
+            </div>
+
+            <i class="fa-solid fa-location-dot"></i>
+
+        </div>
+
+        <div class="card high">
+
+            <div>
+
+                <h4>High Risk</h4>
+
+                <h2>{{ stats.high_risk }}</h2>
+
+            </div>
+
+            <i class="fa-solid fa-triangle-exclamation"></i>
+
+        </div>
+
+        <div class="card medium">
+
+            <div>
+
+                <h4>Medium Risk</h4>
+
+                <h2>{{ stats.medium_risk }}</h2>
+
+            </div>
+
+            <i class="fa-solid fa-chart-line"></i>
+
+        </div>
+
+        <div class="card low">
+
+            <div>
+
+                <h4>Low Risk</h4>
+
+                <h2>{{ stats.low_risk }}</h2>
+
+            </div>
+
+            <i class="fa-solid fa-shield"></i>
+
+        </div>
+
+        <div class="card cluster">
+
+            <div>
+
+                <h4>AI Clusters</h4>
+
+                <h2>{{ stats.clusters }}</h2>
+
+            </div>
+
+            <i class="fa-solid fa-brain"></i>
+
+        </div>
+
+    </div>
+
+
+    <!-- Search Bar -->
+
+    <div class="filter-panel">
+
+        <input
+            type="text"
+            id="citySearch"
+            placeholder="🔍 Search City">
+
+        <select id="severityFilter">
+
+            <option value="">All Severity</option>
+
+            <option>High</option>
+
+            <option>Medium</option>
+
+            <option>Low</option>
+
+        </select>
+
+        <button id="searchBtn">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            Search
+
+        </button>
+
+        <button id="resetBtn">
+
+            <i class="fa-solid fa-rotate-right"></i>
+
+            Reset
+
+        </button>
+
+    </div>
+
+
+    <!-- Legend -->
+
+    <div class="legend">
+
+        <div><span class="red-dot"></span> High</div>
+
+        <div><span class="orange-dot"></span> Medium</div>
+
+        <div><span class="green-dot"></span> Low</div>
+
+        <div><span class="gray-dot"></span> Noise</div>
+
+    </div>
+
+
+    <!-- Toggle -->
+
+    <div class="map-controls">
+
+        <button id="markerBtn">
+
+            <i class="fa-solid fa-location-dot"></i>
+
+            Markers
+
+        </button>
+
+        <button id="heatBtn">
+
+            <i class="fa-solid fa-fire"></i>
+
+            Heatmap
+
+        </button>
+
+    </div>
+
+
+    <!-- Map -->
+
+    <div id="map"></div>
+
+
+    <!-- Bottom Section -->
+
+    <div class="bottom-grid">
+
+        <div class="table-card">
+
+            <h3>Recent Hotspots</h3>
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>City</th>
+
+                        <th>Crime</th>
+
+                        <th>Severity</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="recentTable">
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="info-card">
+
+            <h3><i class="fa-solid fa-brain"></i> Crime Intelligence</h3>
+
+            <div class="analysis-item">
+
+                <i class="fa-solid fa-location-dot"></i>
+
+                <div>
+                    <h4>Hotspot Detection</h4>
+                    <p>
+                        DBSCAN automatically groups nearby crime incidents
+                        into hotspot clusters for better analysis.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="analysis-item">
+
+                <i class="fa-solid fa-fire"></i>
+
+                <div>
+                    <h4>Heatmap View</h4>
+                    <p>
+                        Heatmaps highlight areas with higher crime
+                        concentration using case density.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="analysis-item">
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                <div>
+                    <h4>Risk Analysis</h4>
+                    <p>
+                        Crime severity is classified into High,
+                        Medium and Low risk zones.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="analysis-item">
+
+                <i class="fa-solid fa-circle-info"></i>
+
+                <div>
+                    <h4>System Status</h4>
+
+                    <p style="color:green;font-weight:bold;">
+                        ✓ AI Model Active
+                    </p>
+
+                    <p style="color:green;font-weight:bold;">
+                        ✓ Map Service Online
+                    </p>
+
+                    <p style="color:green;font-weight:bold;">
+                        ✓ Database Connected
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+const hotspotData = {{ hotspots|tojson }};
+
+</script>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+<script src="{{ url_for('static',filename='js/hotspot.js') }}"></script>
+
+<button id="topBtn" onclick="scrollTopPage()">
+    ↑
+</button>
+
+<script src="{{ url_for('static', filename='js/about.js') }}"></script>
+
+</body>
+
+</html>

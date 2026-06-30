@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block title %}
+Crime Prediction
+{% endblock %}
+
+{% block heading %}
+AI Crime Prediction System
+{% endblock %}
+
+{% block content %}
+
+<div class="prediction-container">
+
+    <!-- Prediction Form -->
+
+    <div class="prediction-card">
+
+        <div class="chart-header">
+            <h2><i class="fas fa-robot"></i> Crime Prediction</h2>
+        </div>
+
+        <form method="POST">
+
+            <div class="form-group">
+
+                <label>Select State</label>
+
+                <select class="form-control" name="state" required>
+
+                    <option value="">Choose State</option>
+
+                    {% for state in states %}
+                    <option value="{{ state }}">{{ state }}</option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Crime Category</label>
+
+                <select class="form-control" name="crime" required>
+
+                    <option value="">Choose Crime</option>
+
+                    {% for group in groups %}
+                    <option value="{{ group }}">{{ group }}</option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Prediction Year</label>
+
+                <input
+                    type="number"
+                    name="year"
+                    class="form-control"
+                    value="2025"
+                    min="2024"
+                    max="2035"
+                    required
+                >
+
+            </div>
+
+            <button class="btn btn-primary" style="width:100%;margin-top:10px;">
+
+                <i class="fas fa-brain"></i>
+
+                Predict Crime
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Result -->
+
+    <div class="prediction-card">
+
+        <div class="chart-header">
+
+            <h2><i class="fas fa-chart-line"></i> Prediction Result</h2>
+
+        </div>
+
+        {% if result %}
+
+        <div class="result-box">
+
+            <h4>Estimated Crime Cases</h4>
+
+            <h1>{{ result.cases }}</h1>
+
+            <div class="prediction-info">
+
+            <div class="info">
+
+            <h3>{{ result.confidence }}%</h3>
+
+            <p>AI Confidence</p>
+
+            </div>
+
+            <div class="info">
+
+            <h3>{{ result.accuracy }}%</h3>
+
+            <p>Model Accuracy</p>
+
+            </div>
+
+            <div class="info">
+
+            <h3>{{ result.risk }}</h3>
+
+            <p>Risk Level</p>
+
+            </div>
+
+            </div>
+
+            <div class="meter">
+
+            <div class="meter-fill"
+
+            style="width:
+            {% if result.risk=='High' %}
+            95%
+            {% elif result.risk=='Medium' %}
+            65%
+            {% else %}
+            30%
+            {% endif %}
+            ;">
+
+            </div>
+
+            </div>
+
+            <hr>
+
+            <div class="table-box">
+
+            <h2>Historical Crime Records</h2>
+
+            <table>
+
+            <thead>
+
+            <tr>
+
+            <th>Year</th>
+            <th>Cases Reported</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for row in history %}
+
+            <tr>
+
+            <td>{{ row.Year }}</td>
+
+            <td>{{ row.Cases_Reported }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+            </table>
+
+            </div>
+
+            <div class="summary-card">
+
+            <h2>AI Insights</h2>
+
+            <ul>
+
+            <li>✔ Historical trend analyzed.</li>
+
+            <li>✔ Random Forest model generated prediction.</li>
+
+            <li>✔ Crime risk evaluated automatically.</li>
+
+            <li>✔ Prediction based on State, Crime Group and Year.</li>
+
+            </ul>
+
+            </div>
+
+            <div class="recommendation">
+
+            <h2>Suggested Actions</h2>
+
+            {% if result.risk=="High" %}
+
+            <ul>
+
+            <li>Increase police patrolling.</li>
+
+            <li>Install additional CCTV cameras.</li>
+
+            <li>Launch public awareness campaigns.</li>
+
+            <li>Deploy emergency response teams.</li>
+
+            </ul>
+
+            {% elif result.risk=="Medium" %}
+
+            <ul>
+
+            <li>Monitor crime regularly.</li>
+
+            <li>Improve street lighting.</li>
+
+            <li>Increase local surveillance.</li>
+
+            </ul>
+
+            {% else %}
+
+            <ul>
+
+            <li>Maintain current security measures.</li>
+
+            <li>Continue periodic monitoring.</li>
+
+            </ul>
+
+            {% endif %}
+
+            </div>
+
+            <div class="summary-card">
+
+            <h3>AI Summary</h3>
+
+            <p>
+
+            Based on historical crime records and the trained Random Forest model,
+            the selected crime category is expected to report approximately
+
+            <b>{{ result.cases }}</b>
+
+            cases.
+
+            Current threat level is
+
+            <b>{{ result.risk }}</b>.
+
+            </p>
+
+            </div>
+
+            <div class="mini-chart">
+
+            <h3>Prediction Trend</h3>
+
+            <canvas id="predictionChart"></canvas>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <div class="empty-result">
+
+            <i class="fas fa-brain"></i>
+
+            <h3>No Prediction Yet</h3>
+
+            <p>
+
+                Select state, crime category and year,
+                then click <b>Predict Crime</b>.
+
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+<script id="prediction-labels" type="application/json">
+{{ trend_labels|tojson }}
+</script>
+
+<script id="prediction-values" type="application/json">
+{{ trend_values|tojson }}
+</script>
+
+</div>
+
+{% endblock %}
